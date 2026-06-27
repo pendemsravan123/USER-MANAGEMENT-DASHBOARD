@@ -1,103 +1,151 @@
-/* Backdrop Overlay */
+/* Dark Minimalist Modal Overlay */
+
 .modal-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(0, 0, 0, 0.4); /* bg-black/40 */
-  backdrop-filter: blur(2px); /* backdrop-blur-xs */
+  background-color: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 1rem; /* p-4 */
-  z-index: 50; /* z-50 */
+  padding: 1rem;
+  z-index: 50;
+  animation: fadeIn 0.3s ease;
 }
 
-/* Modal Content Card */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* Modal Card - Dark Surface */
 .modal-card {
-  background-color: #ffffff; /* bg-white */
-  width: 100%; /* w-full */
-  max-width: 24rem; /* max-w-sm (384px) */
-  border-radius: 0.75rem; /* rounded-xl */
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-xl */
-  padding: 1.25rem; /* p-5 */
+  background-color: #1e293b;
+  width: 100%;
+  max-width: 28rem;
+  border-radius: 1rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 10px 15px -3px rgba(6, 182, 212, 0.1);
+  padding: 1.5rem;
   position: relative;
+  border: 1px solid #334155;
+  animation: slideUp 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Typography & Layout spacing */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Modal Title */
 .modal-title {
-  font-size: 0.875rem; /* text-md / text-sm fallback */
-  font-weight: 700; /* font-bold */
-  color: #111827; /* text-gray-900 */
-  margin-bottom: 0.75rem; /* mb-3 */
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  margin-bottom: 1rem;
+  letter-spacing: -0.01em;
 }
 
+/* Form Group Container */
 .form-group-container {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem; /* space-y-3 */
+  gap: 1rem;
 }
 
+/* Form Label */
 .form-label {
   display: block;
-  font-size: 0.75rem; /* text-xs */
-  color: #9ca3af; /* text-gray-400 */
-  margin-bottom: 0.25rem; /* mb-1 */
+  font-size: 0.75rem;
+  color: #cbd5e1;
+  margin-bottom: 0.4rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
 }
 
-/* Input Styles */
+/* Form Input */
 .form-input {
-  width: 100%; /* w-full */
-  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
-  border: 1px solid #e5e7eb; /* border */
-  border-radius: 0.5rem; /* rounded-lg */
-  font-size: 0.875rem; /* text-sm */
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #334155;
+  border-radius: 0.75rem;
+  font-size: 0.875rem;
+  background-color: #0f172a;
+  color: #f1f5f9;
   box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+  color: #64748b;
 }
 
 .form-input:focus {
-  outline: none; /* focus:outline-none */
-  border-color: #6366f1; /* Optional: standard behavior addition for usability */
+  outline: none;
+  border-color: #06b6d4;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+  background-color: #0f172a;
 }
 
-/* Footer / Action Area */
+/* Modal Footer */
 .modal-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 1.25rem; /* mt-5 */
-  padding-top: 0.75rem; /* pt-3 */
-  border-top: 1px solid #f3f4f6; /* border-t border-gray-100 */
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #334155;
 }
 
 .button-group {
   display: flex;
-  gap: 0.5rem; /* gap-2 */
+  gap: 0.75rem;
 }
 
-/* Buttons */
+/* Button Base */
 .btn {
-  font-size: 0.75rem; /* text-xs */
-  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
-  border-radius: 0.5rem; /* rounded-lg */
+  font-size: 0.75rem;
+  padding: 0.625rem 1rem;
+  border-radius: 0.75rem;
   cursor: pointer;
-  border: 1px solid transparent;
+  border: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
 }
 
+/* Danger Link Button */
 .btn-link-danger {
   background: none;
   border: none;
-  color: #ef4444; /* text-red-500 */
+  color: #ff6b6b;
   font-size: 0.75rem;
   cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
 }
 
 .btn-link-danger:hover {
-  text-decoration: underline; /* hover:underline */
+  color: #ff8787;
+  text-decoration: underline;
 }
 
+/* Secondary Button */
 .btn-secondary {
-  color: #4b5563; /* text-gray-600 */
-  border-color: #e5e7eb; /* border */
-  background-color: transparent;
+  color: #cbd5e1;
+  border-color: #334155;
+  background-color: #0f172a;
 }
 
 .btn-primary {

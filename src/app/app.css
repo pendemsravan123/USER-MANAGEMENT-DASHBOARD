@@ -1,0 +1,41 @@
+/* Dark Minimalist Application Theme */
+
+* {
+  --primary-color: #06b6d4;
+  --primary-dark: #0891b2;
+  --secondary-color: #0ea5e9;
+  --accent-bg: linear-gradient(135deg, #0f172a 0%, #1a1f35 100%);
+  --surface-dark: #1e293b;
+  --border-color: #334155;
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+}
+
+main {
+  background: var(--accent-bg);
+  min-height: 100vh;
+  color: var(--text-primary);
+}
+
+/* Smooth Transitions & Animations */
+input:focus,
+button:focus {
+  outline: none;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button {
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Input Focus Styling */
+input:focus {
+  border-color: var(--primary-color) !important;
+  box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+}

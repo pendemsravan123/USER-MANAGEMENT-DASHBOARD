@@ -1,0 +1,40 @@
+<div class="fixed inset-0 bg-black/40 backdrop-blur-xs flex justify-center items-center p-4 z-50">
+  <div class="bg-white w-full max-w-md rounded-xl shadow-xl p-6 relative animate-in fade-in zoom-in-95 duration-150">
+    <h2 class="text-lg font-bold text-purple-900 mb-4">{{ user ? '✏️ Update Entry' : '✨ New Member' }}</h2>
+    
+    <form #userForm="ngForm" (ngSubmit)="userForm.form.valid && onSubmit()" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-purple-700 mb-1">First Name</label>
+        <input type="text" required [(ngModel)]="formData.firstName" name="firstName" #fName="ngModel"
+               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        @if (fName.invalid && fName.touched) { <span class="text-xs text-red-500">Required field</span> }
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-purple-700 mb-1">Last Name</label>
+        <input type="text" required [(ngModel)]="formData.lastName" name="lastName" #lName="ngModel"
+               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        @if (lName.invalid && lName.touched) { <span class="text-xs text-red-500">Required field</span> }
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-purple-700 mb-1">Email</label>
+        <input type="email" required email [(ngModel)]="formData.email" name="email" #email="ngModel"
+               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        @if (email.invalid && email.touched) { <span class="text-xs text-red-500">Valid email required</span> }
+      </div>
+
+      <div>
+        <label class="block text-xs font-semibold uppercase tracking-wider text-purple-700 mb-1">Department</label>
+        <input type="text" required [(ngModel)]="formData.department" name="department" #dept="ngModel"
+               class="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none" />
+        @if (dept.invalid && dept.touched) { <span class="text-xs text-red-500">Required field</span> }
+      </div>
+
+      <div class="flex justify-end gap-3 pt-2">
+        <button type="button" (click)="close.emit()" class="px-4 py-2 border rounded-lg hover:bg-gray-50 text-gray-700">Cancel</button>
+        <button type="submit" [disabled]="userForm.invalid" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg disabled:opacity-50">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
