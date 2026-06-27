@@ -1,0 +1,106 @@
+/* Backdrop Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4); /* bg-black/40 */
+  backdrop-filter: blur(2px); /* backdrop-blur-xs */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem; /* p-4 */
+  z-index: 50; /* z-50 */
+}
+
+/* Modal Content Card */
+.modal-card {
+  background-color: #ffffff; /* bg-white */
+  width: 100%; /* w-full */
+  max-width: 24rem; /* max-w-sm (384px) */
+  border-radius: 0.75rem; /* rounded-xl */
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); /* shadow-xl */
+  padding: 1.25rem; /* p-5 */
+  position: relative;
+}
+
+/* Typography & Layout spacing */
+.modal-title {
+  font-size: 0.875rem; /* text-md / text-sm fallback */
+  font-weight: 700; /* font-bold */
+  color: #111827; /* text-gray-900 */
+  margin-bottom: 0.75rem; /* mb-3 */
+}
+
+.form-group-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem; /* space-y-3 */
+}
+
+.form-label {
+  display: block;
+  font-size: 0.75rem; /* text-xs */
+  color: #9ca3af; /* text-gray-400 */
+  margin-bottom: 0.25rem; /* mb-1 */
+}
+
+/* Input Styles */
+.form-input {
+  width: 100%; /* w-full */
+  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
+  border: 1px solid #e5e7eb; /* border */
+  border-radius: 0.5rem; /* rounded-lg */
+  font-size: 0.875rem; /* text-sm */
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none; /* focus:outline-none */
+  border-color: #6366f1; /* Optional: standard behavior addition for usability */
+}
+
+/* Footer / Action Area */
+.modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem; /* mt-5 */
+  padding-top: 0.75rem; /* pt-3 */
+  border-top: 1px solid #f3f4f6; /* border-t border-gray-100 */
+}
+
+.button-group {
+  display: flex;
+  gap: 0.5rem; /* gap-2 */
+}
+
+/* Buttons */
+.btn {
+  font-size: 0.75rem; /* text-xs */
+  padding: 0.375rem 0.75rem; /* py-1.5 px-3 */
+  border-radius: 0.5rem; /* rounded-lg */
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.btn-link-danger {
+  background: none;
+  border: none;
+  color: #ef4444; /* text-red-500 */
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.btn-link-danger:hover {
+  text-decoration: underline; /* hover:underline */
+}
+
+.btn-secondary {
+  color: #4b5563; /* text-gray-600 */
+  border-color: #e5e7eb; /* border */
+  background-color: transparent;
+}
+
+.btn-primary {
+  background-color: #4f46e5; /* bg-indigo-600 */
+  color: #ffffff; /* text-white */
+}
